@@ -55,10 +55,24 @@ button, input, textarea, select { font: inherit; }
 .entry-output h1::before { content: '# '; }
 .entry-output h2::before { content: '## '; }
 .entry-output h3::before { content: '### '; }
+.entry-output h4::before { content: '#### '; }
+.entry-output h5::before { content: '##### '; }
+.entry-output h6::before { content: '###### '; }
+.entry-output :is(h1, h2, h3, h4, h5, h6)::before { color: var(--muted); font-weight: normal; }
+.entry-output strong { color: var(--green); }
+.entry-output em { font-style: italic; }
+.entry-output del { color: var(--muted); }
+.entry-output strong::before, .entry-output strong::after { content: '**'; color: var(--muted); font-weight: normal; }
+.entry-output em::before, .entry-output em::after { content: '_'; color: var(--muted); font-style: normal; }
+.entry-output del::before, .entry-output del::after { content: '~~'; color: var(--muted); }
 .entry-output p { margin: 8px 0; }
 .entry-output ul, .entry-output ol { padding-left: 2ch; margin: 8px 0; }
 .entry-output ul { list-style-type: '- '; }
+.entry-output li::marker { color: var(--muted); }
 .entry-output code { font: inherit; color: var(--yellow); white-space: pre-wrap; overflow-wrap: anywhere; }
+.entry-output :not(.code-block) > code::before, .entry-output :not(.code-block) > code::after { content: '`'; color: var(--muted); }
+.entry-output .code-block code { color: var(--text); }
+.entry-output .code-block::before, .entry-output .code-block::after { content: '```'; display: block; color: var(--muted); }
 .code-block { white-space: pre-wrap; margin: 12px 0; padding-left: 2ch; border-left: 1px solid var(--border); }
 .entry-output blockquote { margin: 12px 0; padding-left: 2ch; border-left: 1px solid var(--muted); color: var(--muted); }
 .entry-output img, .entry-output video { display: block; max-width: 100%; height: auto; max-height: 360px; object-fit: contain; margin: 12px 0; }
@@ -66,6 +80,7 @@ button, input, textarea, select { font: inherit; }
 .entry-output figcaption { font-size: 12px; color: var(--muted); }
 .entry-output table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .entry-output th, .entry-output td { padding: 4px 10px; border: 1px solid var(--border); }
+.entry-output th { color: var(--accent); text-align: left; border-bottom-style: double; border-bottom-width: 3px; }
 .entry-output hr { border: 0; border-top: 1px dashed var(--border); }
 .entry-output input { pointer-events: none; }
 .preview-terminal { width: 100%; height: 480px; color: var(--text); font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 14px; }

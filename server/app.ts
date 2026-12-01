@@ -25,6 +25,7 @@ export function createApp(config: Config) {
   app.use('/api/auth', (req, res, next) => {
     res.set('Cache-Control', 'no-store');
     if (config.production && !req.secure) {
+      console.warn(`Rejected insecure admin request: peer=${req.socket.remoteAddress} x-forwarded-proto=${req.get('x-forwarded-proto') ?? '(none)'} trustProxy=${config.trustProxy.join(',') || '(empty)'}`);
       res.status(503).json({ error: "Admin sessions require HTTPS. Check your reverse proxy's X-Forwarded-Proto header and set TRUST_PROXY to its IP address." });
       return;
     }
